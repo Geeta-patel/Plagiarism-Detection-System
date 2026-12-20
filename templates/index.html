@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plagiarism Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .navbar {
+            background: #ffffff;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+        }
+
+        .logo span {
+            color: #4f46e5;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: #0f172a;
+        }
+
+        .user-email {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #4f46e5;
+        }
+
+        .logout {
+            background: #ef4444;
+            color: #ffffff;
+            padding: 9px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .logout:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .main {
+            max-width: 1060px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0 0 10px;
+            color: #0f172a;
+        }
+
+        .hero h1 span {
+            color: #4f46e5;
+        }
+
+        .hero p {
+            color: #64748b;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .upload-card {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+        }
+
+        .documents {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .document-box {
+            border: 2px dashed #cbd5e1;
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 28px;
+            text-align: center;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+
+        .document-box:hover {
+            border-color: #4f46e5;
+            background: #eef2ff;
+            transform: translateY(-2px);
+        }
+
+        .document-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .document-box h3 {
+            margin: 6px 0;
+            font-size: 17px;
+            color: #0f172a;
+        }
+
+        .document-box p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0 0 12px;
+        }
+
+        .document-box small {
+            display: block;
+            margin-top: 8px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin-top: 8px;
+            padding: 9px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .check-button {
+            display: block;
+            margin: 28px auto 0;
+            border: none;
+            background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+            color: #ffffff;
+            padding: 13px 34px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .check-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+        }
+
+        .check-button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .error-box {
+            margin-top: 20px;
+            padding: 14px 16px;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .processing-box {
+            margin-top: 28px;
+            background: #ffffff;
+            padding: 28px 32px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+        }
+
+        .processing-title {
+            text-align: center;
+            margin: 0 0 20px;
+            font-size: 20px;
+            color: #0f172a;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        .step-icon {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e2e8f0;
+            color: #334155;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .step.active {
+            border-color: #4f46e5;
+            background: #eef2ff;
+        }
+
+        .step.active .step-icon {
+            background: #4f46e5;
+            color: #ffffff;
+        }
+
+        .step.completed {
+            border-color: #86efac;
+            background: #f0fdf4;
+        }
+
+        .step.completed .step-icon {
+            background: #22c55e;
+            color: #ffffff;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2.5px solid rgba(255, 255, 255, 0.35);
+            border-top: 2.5px solid #ffffff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .result-box {
+            margin-top: 28px;
+            padding: 34px;
+            text-align: center;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+        }
+
+        .result-box h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #0f172a;
+        }
+
+        .result-number {
+            font-size: 52px;
+            font-weight: 800;
+            color: #4f46e5;
+            margin: 14px 0;
+            letter-spacing: -0.02em;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 18px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #4f46e5, #6366f1);
+            transition: width 0.8s ease-in-out;
+        }
+
+        .result-label {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 12px 0 6px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-right {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .documents {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .upload-card,
+            .processing-box,
+            .result-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="logo">
+            🔍 <span>Plagiarism</span> Detector
+        </div>
+
+        <div class="nav-right">
+            {% if name %}
+            <div class="user-info">
+                <div class="user-name">{{ name }}</div>
+                <div class="user-email">{{ email }}</div>
+            </div>
+            {% endif %}
+
+            <a class="nav-link" href="/history">History</a>
+            <a class="logout" href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+
+        <!-- HERO -->
+        <div class="hero">
+            <h1>Plagiarism <span>Detection System</span></h1>
+            <p>Compare two documents using TF-IDF and Cosine Similarity</p>
+        </div>
+
+        <!-- UPLOAD CARD -->
+        <div class="upload-card">
+            <form id="plagiarismForm" action="/check" method="POST" enctype="multipart/form-data">
+                <div class="documents">
+                    <!-- DOCUMENT 1 -->
+                    <div class="document-box">
+                        <div class="document-icon">📄</div>
+                        <h3>Document 1</h3>
+                        <p>Upload the first document</p>
+                        <input type="file" name="file1" accept=".pdf,.txt" required>
+                        <small>Supported: PDF, TXT</small>
+                    </div>
+
+                    <!-- DOCUMENT 2 -->
+                    <div class="document-box">
+                        <div class="document-icon">📄</div>
+                        <h3>Document 2</h3>
+                        <p>Upload the second document</p>
+                        <input type="file" name="file2" accept=".pdf,.txt" required>
+                        <small>Supported: PDF, TXT</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="check-button" id="checkButton">
+                    🔍 Check Plagiarism
+                </button>
+            </form>
+
+            <!-- ERROR -->
+            {% if error %}
+            <div class="error-box">
+                ⚠️ {{ error }}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- ================= PROCESSING ================= -->
+        <div class="processing-box">
+            <h2 class="processing-title">⚙️ Document Processing</h2>
+
+            <div class="step" id="step1">
+                <div class="step-icon">1</div>
+                <span>Text Cleaning</span>
+            </div>
+
+            <div class="step" id="step2">
+                <div class="step-icon">2</div>
+                <span>Tokenization</span>
+            </div>
+
+            <div class="step" id="step3">
+                <div class="step-icon">3</div>
+                <span>Stopword Removal</span>
+            </div>
+
+            <div class="step" id="step4">
+                <div class="step-icon">4</div>
+                <span>TF-IDF Vectorization</span>
+            </div>
+
+            <div class="step" id="step5">
+                <div class="step-icon">5</div>
+                <span>Cosine Similarity</span>
+            </div>
+        </div>
+
+        <!-- ================= RESULT ================= -->
+        {% if result is defined %}
+        <div class="result-box">
+            <h2>📊 Plagiarism Detection Result</h2>
+
+            <div class="result-number">{{ result }}%</div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="similarityBar" data-width="{{ result }}"></div>
+            </div>
+
+            <p class="result-label">
+                {% if result|float >= 70 %}
+                    ⚠️ High Similarity
+                {% elif result|float >= 40 %}
+                    ⚠️ Moderate Similarity
+                {% else %}
+                    ✓ Low Similarity
+                {% endif %}
+            </p>
+
+            <p>
+                The similarity between the two uploaded documents is <strong>{{ result }}%</strong>.
+            </p>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <div class="footer">
+        Plagiarism Detection System<br>
+        Powered by Python • Flask • TF-IDF • Cosine Similarity
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+  <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        const bar = document.getElementById("similarityBar");
+        if (bar && bar.dataset.width) {
+            const widthVal = parseFloat(bar.dataset.width);
+            if (!isNaN(widthVal)) {
+                requestAnimationFrame(function () {
+                    bar.style.width = Math.min(Math.max(widthVal, 0), 100) + "%";
+                });
+            }
+        }
+
+        const form = document.getElementById("plagiarismForm");
+        const file1Input = document.querySelector('input[name="file1"]');
+        const file2Input = document.querySelector('input[name="file2"]');
+
+        form.addEventListener("submit", function (event) {
+            if (!file1Input.files.length || !file2Input.files.length) {
+                return;
+            }
+
+            const button = document.getElementById("checkButton");
+            const processingBox = document.querySelector(".processing-box");
+
+            button.disabled = true;
+            button.innerHTML = "⏳ Processing...";
+
+            if (processingBox) {
+                processingBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+
+            const steps = ["step1", "step2", "step3", "step4", "step5"];
+
+            steps.forEach(function (stepId, index) {
+                setTimeout(function () {
+                    const step = document.getElementById(stepId);
+                    if (!step) return;
+
+                    step.classList.remove("completed");
+                    step.classList.add("active");
+
+                    const icon = step.querySelector(".step-icon");
+                    if (icon) {
+                        icon.innerHTML = '<div class="spinner"></div>';
+                    }
+
+                    setTimeout(function () {
+                        step.classList.remove("active");
+                        step.classList.add("completed");
+                        if (icon) {
+                            icon.innerHTML = "✓";
+                        }
+                    }, 550);
+                }, index * 650);
+            });
+        });
+    </script>  

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Plagiarism Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            background-color: #0f172a;
+            color: #0f172a;
+        }
+
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
+            color: #ffffff;
+            padding: 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(129, 140, 248, 0.35) 0%, transparent 70%);
+            top: -110px;
+            right: -110px;
+            border-radius: 50%;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            width: fit-content;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            z-index: 1;
+        }
+
+        .hero-text {
+            max-width: 480px;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text p {
+            font-size: 1rem;
+            color: #c7d2fe;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .feature-item h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #ffffff;
+        }
+
+        .feature-item p {
+            font-size: 0.8rem;
+            color: #a5b4fc;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .tech-stack {
+            font-size: 0.82rem;
+            color: #a5b4fc;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            z-index: 1;
+        }
+
+        .right-panel {
+            flex: 1;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 36px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            padding: 38px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.06);
+        }
+
+        .login-header {
+            margin-bottom: 24px;
+        }
+
+        .login-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .login-header p {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .error-alert {
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+            background-color: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 0.94rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            color: #0f172a;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4f46e5;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        .captcha-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .captcha-badge {
+            background: #eef2ff;
+            border: 1px dashed #6366f1;
+            color: #312e81;
+            font-weight: 700;
+            font-size: 0.98rem;
+            padding: 11px 16px;
+            border-radius: 8px;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .register-link a {
+            color: #4f46e5;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+            }
+            .left-panel {
+                padding: 36px 24px;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="left-panel">
+        <div class="brand-badge">
+            <span>📄</span>
+            <span>Academic Integrity Engine</span>
+        </div>
+
+        <div class="hero-text">
+            <h1>Plagiarism Detection System</h1>
+            <p>Document similarity analysis using TF-IDF vectorization and Cosine Similarity with SQLite persistence.</p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>⚡ TF-IDF Vectorization</h4>
+                    <p>Weights term importance across documents</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📐 Cosine Similarity</h4>
+                    <p>Measures angular similarity between vectors</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔐 Session Auth & CAPTCHA</h4>
+                    <p>Hashed passwords & math verification</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🗄️ SQLite History</h4>
+                    <p>Stores users and similarity comparisons</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <span>Python • Flask</span>
+            <span>•</span>
+            <span>Scikit-Learn • pypdf</span>
+            <span>•</span>
+            <span>SQLite3</span>
+        </div>
+    </div>
+
+    <div class="right-panel">
+        <div class="login-card">
+            <div class="login-header">
+                <h2>Welcome back</h2>
+                <p>Sign in to compare PDF and TXT documents</p>
+            </div>
+
+            {% if error %}
+            <div class="error-alert">
+                ⚠️ {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('authenticate') }}">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="captcha_answer">CAPTCHA Verification</label>
+                    <div class="captcha-row">
+                        <div class="captcha-badge">{{ captcha }}</div>
+                        <input type="number" id="captcha_answer" name="captcha_answer" class="form-control" placeholder="Answer" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Sign In →</button>
+            </form>
+
+            <div class="register-link">
+                Don't have an account? <a href="{{ url_for('register') }}">Create Account</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
