@@ -7,6 +7,16 @@ A web-based application that compares two documents and measures their textual s
 The Plagiarism Detection System helps users identify textual similarities between two uploaded documents. It extracts and preprocesses document text, converts it into numerical vectors, and calculates a similarity score.
 
 The application also provides user authentication and stores previous comparison results using SQLite.
+## Application Screenshots
+
+### 1. Login Page
+![Login Page](screenshots/login.png)
+
+### 2. Document Upload Page
+![Document Upload](screenshots/upload.png)
+
+### 3. Similarity Result Page
+![Similarity Result](screenshots/result.png)
 
 ## Features
 
