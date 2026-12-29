@@ -4,14 +4,14 @@ Overview
 The Plagiarism Detection System helps users identify textual similarities between two uploaded documents. It extracts and preprocesses document text, converts it into numerical vectors, and calculates a similarity score.
 The application also provides user authentication and stores previous comparison results using SQLite.
 Features
-User registration and login
-CAPTCHA verification
-Upload and compare PDF and TXT documents
-Text similarity analysis using TF-IDF
-Cosine Similarity calculation
-Similarity percentage display
-Comparison history stored in SQLite
-User-friendly web interface
+User registration and login
+CAPTCHA verification
+Upload and compare PDF and TXT documents
+Text similarity analysis using TF-IDF
+Cosine Similarity calculation
+Similarity percentage display
+Comparison history stored in SQLite
+User-friendly web interface
 Technologies Used
 Technology	Purpose
 Python	Backend programming
@@ -41,19 +41,19 @@ python3 app.py
 Open the local URL displayed in the terminal.
 Project Structure
 Plagiarism-Detection-System/
-│
-├── app.py
-├── clear_history.py
-├── plagiarism.db
-├── README.md
-├── static/
-├── templates/
-└── uploads/
+
+ app.py
+clear_history.py
+plagiarism.db
+ README.md
+ static/
+ templates/
+ uploads/
 Future Improvements
-Semantic similarity using transformer-based models
-OCR support for scanned documents
-Comparison of multiple documents
-Improved plagiarism reports
-Better document analysis and visualization
+Semantic similarity using transformer-based models
+CR support for scanned documents
+Comparison of multiple documents
+Improved plagiarism reports
+Better document analysis and visualization
 Project Purpose
 This project was developed as an academic learning project to understand web development, Natural Language Processing concepts, text similarity algorithms and database integration.
